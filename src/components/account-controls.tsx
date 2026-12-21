@@ -1,6 +1,7 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { LogOut, Settings2 } from "lucide-react";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { useClinicalAuth } from "@/hooks/use-clinical-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,6 +12,7 @@ export function AccountControls() {
   const { tr } = useI18n();
   const { user } = useClinicalAuth();
   const router = useRouter();
+  const queryClient = useQueryClient();
   if (!user) return null;
 
   return (
@@ -23,14 +25,17 @@ export function AccountControls() {
         aria-label={tr("Sign out", "تسجيل الخروج")}
         title={tr("Sign out", "تسجيل الخروج")}
         onClick={() => {
-          void supabase.auth.signOut().then(async (result) => {
+          void (async () => {
+            await queryClient.cancelQueries();
+            queryClient.clear();
+            const result = await supabase.auth.signOut();
             if (result.error) {
               toast.error(tr("Could not sign out. Please try again.", "تعذّر تسجيل الخروج. حاول مرة أخرى."));
               return;
             }
             await router.invalidate();
-            await router.navigate({ to: "/" });
-          });
+            await router.navigate({ to: "/", replace: true });
+          })();
         }}
       >
         <LogOut size={17} className="flip-rtl" />

@@ -1,66 +1,66 @@
 [
   {
     "capability": "code",
-    "source": "src; TanStack Start, 44 pages",
+    "source": "Original TanStack Start source with student, doctor, administrator, public and account pages",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Copy inspected source into Lovable scaffold"
+    "status": "verified",
+    "next_action": "Original TanStack source pages, bilingual design and 15 CDN artwork assets restored; fresh build OK and 59 tests pass. Public, student and role-gated pages checked in browser."
   },
   {
     "capability": "schema",
     "source": "drizzle migrations; 26 tables and RLS",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Apply supported Cloud migrations"
+    "status": "verified",
+    "next_action": "27 application tables restored with RLS, clinical RPC functions and source fictional teaching cases. Read queries confirm four cases, four patient-fact records and 33 examinations."
   },
   {
     "capability": "records",
     "source": "No application record export attached; SQL includes fictional seed cases",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Request CSV or JSON exports after preview"
+    "next_action": "Attach CSV/JSON exports from the original project. No production records were bundled; only source teaching seeds are present."
   },
   {
     "capability": "auth identities",
     "source": "Lovable Auth SDK; no users exported",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Provision sign-in and request original user IDs and emails"
+    "next_action": "Cloud email, Google and Lovable are enabled; a verified temporary student signed in and wrote a profile. Original users, original IDs, verified first-login email/password setup and ownership mapping await user exports."
   },
   {
     "capability": "authorization",
     "source": "Protected user_roles and university-scoped RLS",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Apply schema and run access tests"
+    "status": "verified",
+    "next_action": "Source user_roles and university isolation preserved. Existing security tests pass; browser confirms student cannot open doctor or super-admin content. Cross-user private-record access still needs representative imported users."
   },
   {
     "capability": "uploaded file bytes",
     "source": "Source portraits and clinical photos; case-media private bucket",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Upload bundled images; request existing case-media objects"
+    "next_action": "All 15 source artwork assets restored. Private case-media bucket and source policies restored; attach existing uploaded clinical files to restore object bytes."
   },
   {
     "capability": "external providers",
     "source": "Lovable AI Gateway and Identity invitations",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Verify service authorization for this project"
+    "next_action": "Original AI text and embedding models verified through live SDK calls. Speech, transcription, complete clinical AI workflows and invitation email delivery remain unverified; they need a clinical test case and a verified recipient."
   },
   {
     "capability": "public endpoints",
     "source": "/api/auth/$",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Verify auth callback"
+    "status": "verified",
+    "next_action": "Legacy /api/auth/$ remains reachable with GET redirected to /login and obsolete POST returning 410 without private data; active account system migrated to Cloud."
   },
   {
     "capability": "callbacks",
     "source": "Lovable hosted auth",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Provision auth for new project"
+    "next_action": "Public /auth/callback and /reset-password added; missing-link recovery gate checked. Verify real confirmation, Google redirect and invitation/password recovery emails on published origin."
   },
   {
     "capability": "webhooks",
@@ -80,21 +80,21 @@
     "capability": "secrets",
     "source": "Cloud/auth/AI managed service configuration",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Use project provisioning, no source secrets copied"
+    "status": "verified",
+    "next_action": "Managed Cloud and AI configuration provisioned. No source .env, private keys or credentials copied; new generated public Cloud .env retained."
   },
   {
     "capability": "cutover",
     "source": "No production domain supplied",
     "outcome": "pending",
     "status": "pending",
-    "next_action": "Publish and update external links when ready"
+    "next_action": "Publish app, verify published sign-in/callbacks, then update any links pointing to original project."
   },
   {
     "capability": "verification",
     "source": "Existing clinical, roles, handover, access, routing tests",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Run tests and browser flows"
+    "status": "verified",
+    "next_action": "59 tests pass. Desktop/mobile artwork and RTL checks pass. Temporary student profile creation, university join, profile update/reload, role gates and sign-out pass. Temporary database rows removed; original-user and doctor clinical journeys still await data and email verification."
   }
 ]

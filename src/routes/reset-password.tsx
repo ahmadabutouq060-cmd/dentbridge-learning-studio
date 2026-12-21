@@ -7,9 +7,10 @@ export const Route = createFileRoute("/reset-password")({ component: ResetPasswo
 function ResetPassword() {
   const { tr } = useI18n(); const [valid, setValid] = useState(false); const [password, setPassword] = useState(""); const [busy, setBusy] = useState(false); const [message, setMessage] = useState("");
   useEffect(() => {
-    const recovery = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
+    const type = new URLSearchParams(window.location.hash.slice(1)).get("type");
+    const recovery = type === "recovery" || type === "invite";
     if (recovery) void supabase.auth.getSession().then(({ data }) => setValid(Boolean(data.session)));
-    const { data } = supabase.auth.onAuthStateChange((event, session) => { if (event === "PASSWORD_RECOVERY" && session) setValid(true); });
+    const { data } = supabase.auth.onAuthStateChange((event, session) => { if ((event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && recovery)) && session) setValid(true); });
     return () => data.subscription.unsubscribe();
   }, []);
   async function submit(e: FormEvent) { e.preventDefault(); setBusy(true); try { const { error } = await supabase.auth.updateUser({ password }); if (error) throw error; setValid(false); setMessage(tr("Password updated. You can now sign in.", "تم تحديث كلمة المرور. يمكنك الآن تسجيل الدخول.")); } catch (error) { setMessage(error instanceof Error ? error.message : tr("Could not update password.", "تعذّر تحديث كلمة المرور.")); } finally { setBusy(false); } }
