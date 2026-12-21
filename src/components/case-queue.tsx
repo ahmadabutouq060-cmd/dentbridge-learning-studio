@@ -22,7 +22,7 @@ export function CaseQueue() {
   return (
     <div className="grid gap-3">
       {waiting.map((c) => (
-        <Link key={c.id} to="/review/$id" params={{ id: c.id }} className="card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 hover:bg-accent">
+        <Link key={c.id} to="/review/$id" params={{ id: c.id }} className="card case-queue-row grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 hover:bg-accent">
           <PatientAvatar src={c.portrait} name={c.patientName} size={44} />
           <div className="min-w-0">
             <strong className="block truncate">{(lang === "ar" && c.title_ar) || c.title}</strong>
@@ -31,7 +31,7 @@ export function CaseQueue() {
               {c.ai_generated ? ` · ${tr("AI draft", "مسودة بالذكاء الاصطناعي")}` : ""}
             </span>
           </div>
-          <span className="flex items-center gap-3">
+          <span className="case-queue-status flex items-center gap-3">
             <span className={`status-badge ${c.status === "Approved" ? "approved" : "pending"}`}>{c.status === "Approved" ? tr("Approved · not published", "معتمدة · غير منشورة") : label(c.status)}</span>
             <ArrowRight size={15} className="flip-rtl muted" />
           </span>

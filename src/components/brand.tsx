@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import logo from "@/assets/dentbridge-logo.png.asset.json";
 
 export function BrandMark({ size = 40 }: { size?: number }) {
   return (
@@ -13,8 +14,8 @@ export function BrandMark({ size = 40 }: { size?: number }) {
 export function Brand({ to = "/" as "/" | "/dashboard" }: { to?: "/" | "/dashboard" }) {
   return (
     <Link to={to} className="brand" aria-label="DENTBRIDGE">
-      <BrandMark />
-      <span>
+      <img src={logo.url} alt="" width={186} height={114} className="brand-logo" />
+      <span className="brand-wording">
         DENTBRIDGE
         <span className="brand-light">Learn · Practice · Diagnose · Improve</span>
       </span>

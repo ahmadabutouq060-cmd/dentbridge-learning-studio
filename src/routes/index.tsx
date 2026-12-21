@@ -42,7 +42,7 @@ function Landing() {
   ];
   return (
     <div className="min-h-screen bg-background">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
+      <header className="landing-header mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
         <div className="[&_.brand]:p-0">
           <Brand />
         </div>
@@ -54,7 +54,7 @@ function Landing() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-start gap-10 px-5 pb-16 pt-6 lg:grid-cols-[1.1fr_1fr] lg:pt-10">
+      <section className="landing-hero mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 lg:grid-cols-[1.1fr_1fr] lg:pt-12">
         <div>
           <span className="eyebrow text-primary">{tr("AI VIRTUAL PATIENTS FOR DENTAL EDUCATION", "مرضى افتراضيون بالذكاء الاصطناعي لتعليم طب الأسنان")}</span>
           <h1 className="mt-4 font-heading text-4xl font-bold leading-tight sm:text-5xl">{tr("Take the history before you ever pick up a mirror.", "خُذ القصة المرضية قبل أن تمسك المرآة.")}</h1>

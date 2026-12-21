@@ -11,6 +11,7 @@ import * as handover from "./handover.server";
 import * as caseSearch from "./case-search.server";
 import { HANDOVER_MAX, HANDOVER_MIN, handoverSummarySchema } from "./handover";
 import { AiError } from "./clinical-ai.server";
+import { studyRequestSchema } from "./assistant-attachments";
 import { SYMPTOM_QUERY_MAX, SYMPTOM_QUERY_MIN, CASE_TYPES, CLINICAL_RATINGS, DIFFICULTIES, LANGS, MODES, SPECIALTIES, USER_TABS, WORK_KINDS, casePayloadSchema, submissionDraftSchema } from "./clinical";
 
 const id = z.object({ id: z.string().uuid() });
@@ -111,7 +112,7 @@ export const archiveAssignment = createServerFn({ method: "POST" }).middleware([
 
 /* Student: groups, assignments, feedback, study assistant */
 export const getMyLearning = createServerFn({ method: "GET" }).middleware([requireAccount]).handler(({ context }) => doc.myLearning(context));
-export const askStudyAssistant = createServerFn({ method: "POST" }).middleware([requireAccount]).inputValidator(z.object({ messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(4000) })).min(1).max(30) })).handler(({ data, context }) => recoverable(() => doc.studyAssistant(context, data)));
+export const askStudyAssistant = createServerFn({ method: "POST" }).middleware([requireAccount]).inputValidator(studyRequestSchema).handler(({ data, context }) => recoverable(() => doc.studyAssistant(context, data)));
 
 /* Clinical handover (clinicians only; the role and university are checked on the server for every call) */
 export const summariseHandover = createServerFn({ method: "POST" })
