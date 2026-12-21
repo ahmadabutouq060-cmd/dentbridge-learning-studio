@@ -1,0 +1,1 @@
+COMMENT ON SCHEMA public IS 'DENTBRIDGE clinical education platform';

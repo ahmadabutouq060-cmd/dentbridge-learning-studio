@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797861748014,
+      "tag": "0000_restore_dentbridge",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797861796492,
+      "tag": "0001_restore_case_symptom_search",
+      "breakpoints": true
+    }
+  ]
+}

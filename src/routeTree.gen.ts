@@ -10,33 +10,557 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as AssessmentsRouteImport } from './routes/assessments'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as GroupsRouteImport } from './routes/groups'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PatientRouteImport } from './routes/patient'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as UniversityRouteImport } from './routes/university'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminApprovalsRouteImport } from './routes/admin.approvals'
+import { Route as AdminAuditRouteImport } from './routes/admin.audit'
+import { Route as AdminDoctorsRouteImport } from './routes/admin.doctors'
+import { Route as AdminGroupsRouteImport } from './routes/admin.groups'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminStudentsRouteImport } from './routes/admin.students'
+import { Route as AdminUniversitiesRouteImport } from './routes/admin.universities'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as CasesIndexRouteImport } from './routes/cases.index'
+import { Route as CasesIdRouteImport } from './routes/cases.$id'
+import { Route as DoctorIndexRouteImport } from './routes/doctor.index'
+import { Route as DoctorAssessmentsRouteImport } from './routes/doctor.assessments'
+import { Route as DoctorAssignmentsRouteImport } from './routes/doctor.assignments'
+import { Route as DoctorCalendarRouteImport } from './routes/doctor.calendar'
+import { Route as DoctorChallengesRouteImport } from './routes/doctor.challenges'
+import { Route as DoctorGroupsRouteImport } from './routes/doctor.groups'
+import { Route as DoctorHandoverRouteImport } from './routes/doctor.handover'
+import { Route as DoctorReviewsRouteImport } from './routes/doctor.reviews'
+import { Route as EncountersIdRouteImport } from './routes/encounters/$id'
+import { Route as ReviewIndexRouteImport } from './routes/review/index'
+import { Route as ReviewIdRouteImport } from './routes/review/$id'
+import { Route as AdminUsersIndexRouteImport } from './routes/admin.users.index'
+import { Route as AdminUsersIdRouteImport } from './routes/admin.users.$id'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as DoctorStudentsIndexRouteImport } from './routes/doctor.students.index'
+import { Route as DoctorStudentsIdRouteImport } from './routes/doctor.students.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AchievementsRoute = AchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssessmentsRoute = AssessmentsRouteImport.update({
+  id: '/assessments',
+  path: '/assessments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupsRoute = GroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientRoute = PatientRouteImport.update({
+  id: '/patient',
+  path: '/patient',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversityRoute = UniversityRouteImport.update({
+  id: '/university',
+  path: '/university',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/admin/analytics',
+  path: '/admin/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminApprovalsRoute = AdminApprovalsRouteImport.update({
+  id: '/admin/approvals',
+  path: '/admin/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/admin/audit',
+  path: '/admin/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDoctorsRoute = AdminDoctorsRouteImport.update({
+  id: '/admin/doctors',
+  path: '/admin/doctors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminGroupsRoute = AdminGroupsRouteImport.update({
+  id: '/admin/groups',
+  path: '/admin/groups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/admin/settings',
+  path: '/admin/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStudentsRoute = AdminStudentsRouteImport.update({
+  id: '/admin/students',
+  path: '/admin/students',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUniversitiesRoute = AdminUniversitiesRouteImport.update({
+  id: '/admin/universities',
+  path: '/admin/universities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasesIndexRoute = CasesIndexRouteImport.update({
+  id: '/cases/',
+  path: '/cases/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasesIdRoute = CasesIdRouteImport.update({
+  id: '/cases/$id',
+  path: '/cases/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorIndexRoute = DoctorIndexRouteImport.update({
+  id: '/doctor/',
+  path: '/doctor/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorAssessmentsRoute = DoctorAssessmentsRouteImport.update({
+  id: '/doctor/assessments',
+  path: '/doctor/assessments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorAssignmentsRoute = DoctorAssignmentsRouteImport.update({
+  id: '/doctor/assignments',
+  path: '/doctor/assignments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorCalendarRoute = DoctorCalendarRouteImport.update({
+  id: '/doctor/calendar',
+  path: '/doctor/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorChallengesRoute = DoctorChallengesRouteImport.update({
+  id: '/doctor/challenges',
+  path: '/doctor/challenges',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorGroupsRoute = DoctorGroupsRouteImport.update({
+  id: '/doctor/groups',
+  path: '/doctor/groups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorHandoverRoute = DoctorHandoverRouteImport.update({
+  id: '/doctor/handover',
+  path: '/doctor/handover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorReviewsRoute = DoctorReviewsRouteImport.update({
+  id: '/doctor/reviews',
+  path: '/doctor/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EncountersIdRoute = EncountersIdRouteImport.update({
+  id: '/encounters/$id',
+  path: '/encounters/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewIndexRoute = ReviewIndexRouteImport.update({
+  id: '/review/',
+  path: '/review/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewIdRoute = ReviewIdRouteImport.update({
+  id: '/review/$id',
+  path: '/review/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
+  id: '/admin/users/',
+  path: '/admin/users/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsersIdRoute = AdminUsersIdRouteImport.update({
+  id: '/admin/users/$id',
+  path: '/admin/users/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorStudentsIndexRoute = DoctorStudentsIndexRouteImport.update({
+  id: '/doctor/students/',
+  path: '/doctor/students/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorStudentsIdRoute = DoctorStudentsIdRouteImport.update({
+  id: '/doctor/students/$id',
+  path: '/doctor/students/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/assessments': typeof AssessmentsRoute
+  '/assistant': typeof AssistantRoute
+  '/dashboard': typeof DashboardRoute
+  '/groups': typeof GroupsRoute
+  '/history': typeof HistoryRoute
+  '/login': typeof LoginRoute
+  '/patient': typeof PatientRoute
+  '/profile': typeof ProfileRoute
+  '/progress': typeof ProgressRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/university': typeof UniversityRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/doctors': typeof AdminDoctorsRoute
+  '/admin/groups': typeof AdminGroupsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/universities': typeof AdminUniversitiesRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/cases/$id': typeof CasesIdRoute
+  '/doctor/assessments': typeof DoctorAssessmentsRoute
+  '/doctor/assignments': typeof DoctorAssignmentsRoute
+  '/doctor/calendar': typeof DoctorCalendarRoute
+  '/doctor/challenges': typeof DoctorChallengesRoute
+  '/doctor/groups': typeof DoctorGroupsRoute
+  '/doctor/handover': typeof DoctorHandoverRoute
+  '/doctor/reviews': typeof DoctorReviewsRoute
+  '/encounters/$id': typeof EncountersIdRoute
+  '/review/$id': typeof ReviewIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/cases/': typeof CasesIndexRoute
+  '/doctor/': typeof DoctorIndexRoute
+  '/review/': typeof ReviewIndexRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/doctor/students/$id': typeof DoctorStudentsIdRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/doctor/students/': typeof DoctorStudentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/assessments': typeof AssessmentsRoute
+  '/assistant': typeof AssistantRoute
+  '/dashboard': typeof DashboardRoute
+  '/groups': typeof GroupsRoute
+  '/history': typeof HistoryRoute
+  '/login': typeof LoginRoute
+  '/patient': typeof PatientRoute
+  '/profile': typeof ProfileRoute
+  '/progress': typeof ProgressRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/university': typeof UniversityRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/doctors': typeof AdminDoctorsRoute
+  '/admin/groups': typeof AdminGroupsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/universities': typeof AdminUniversitiesRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/cases/$id': typeof CasesIdRoute
+  '/doctor/assessments': typeof DoctorAssessmentsRoute
+  '/doctor/assignments': typeof DoctorAssignmentsRoute
+  '/doctor/calendar': typeof DoctorCalendarRoute
+  '/doctor/challenges': typeof DoctorChallengesRoute
+  '/doctor/groups': typeof DoctorGroupsRoute
+  '/doctor/handover': typeof DoctorHandoverRoute
+  '/doctor/reviews': typeof DoctorReviewsRoute
+  '/encounters/$id': typeof EncountersIdRoute
+  '/review/$id': typeof ReviewIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/cases': typeof CasesIndexRoute
+  '/doctor': typeof DoctorIndexRoute
+  '/review': typeof ReviewIndexRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/doctor/students/$id': typeof DoctorStudentsIdRoute
+  '/admin/users': typeof AdminUsersIndexRoute
+  '/doctor/students': typeof DoctorStudentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/assessments': typeof AssessmentsRoute
+  '/assistant': typeof AssistantRoute
+  '/dashboard': typeof DashboardRoute
+  '/groups': typeof GroupsRoute
+  '/history': typeof HistoryRoute
+  '/login': typeof LoginRoute
+  '/patient': typeof PatientRoute
+  '/profile': typeof ProfileRoute
+  '/progress': typeof ProgressRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/university': typeof UniversityRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/doctors': typeof AdminDoctorsRoute
+  '/admin/groups': typeof AdminGroupsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/universities': typeof AdminUniversitiesRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/cases/$id': typeof CasesIdRoute
+  '/doctor/assessments': typeof DoctorAssessmentsRoute
+  '/doctor/assignments': typeof DoctorAssignmentsRoute
+  '/doctor/calendar': typeof DoctorCalendarRoute
+  '/doctor/challenges': typeof DoctorChallengesRoute
+  '/doctor/groups': typeof DoctorGroupsRoute
+  '/doctor/handover': typeof DoctorHandoverRoute
+  '/doctor/reviews': typeof DoctorReviewsRoute
+  '/encounters/$id': typeof EncountersIdRoute
+  '/review/$id': typeof ReviewIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/cases/': typeof CasesIndexRoute
+  '/doctor/': typeof DoctorIndexRoute
+  '/review/': typeof ReviewIndexRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/doctor/students/$id': typeof DoctorStudentsIdRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/doctor/students/': typeof DoctorStudentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/achievements'
+    | '/assessments'
+    | '/assistant'
+    | '/dashboard'
+    | '/groups'
+    | '/history'
+    | '/login'
+    | '/patient'
+    | '/profile'
+    | '/progress'
+    | '/reset-password'
+    | '/university'
+    | '/admin/analytics'
+    | '/admin/approvals'
+    | '/admin/audit'
+    | '/admin/doctors'
+    | '/admin/groups'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/universities'
+    | '/auth/callback'
+    | '/cases/$id'
+    | '/doctor/assessments'
+    | '/doctor/assignments'
+    | '/doctor/calendar'
+    | '/doctor/challenges'
+    | '/doctor/groups'
+    | '/doctor/handover'
+    | '/doctor/reviews'
+    | '/encounters/$id'
+    | '/review/$id'
+    | '/admin/'
+    | '/cases/'
+    | '/doctor/'
+    | '/review/'
+    | '/admin/users/$id'
+    | '/api/auth/$'
+    | '/doctor/students/$id'
+    | '/admin/users/'
+    | '/doctor/students/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/achievements'
+    | '/assessments'
+    | '/assistant'
+    | '/dashboard'
+    | '/groups'
+    | '/history'
+    | '/login'
+    | '/patient'
+    | '/profile'
+    | '/progress'
+    | '/reset-password'
+    | '/university'
+    | '/admin/analytics'
+    | '/admin/approvals'
+    | '/admin/audit'
+    | '/admin/doctors'
+    | '/admin/groups'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/universities'
+    | '/auth/callback'
+    | '/cases/$id'
+    | '/doctor/assessments'
+    | '/doctor/assignments'
+    | '/doctor/calendar'
+    | '/doctor/challenges'
+    | '/doctor/groups'
+    | '/doctor/handover'
+    | '/doctor/reviews'
+    | '/encounters/$id'
+    | '/review/$id'
+    | '/admin'
+    | '/cases'
+    | '/doctor'
+    | '/review'
+    | '/admin/users/$id'
+    | '/api/auth/$'
+    | '/doctor/students/$id'
+    | '/admin/users'
+    | '/doctor/students'
+  id:
+    | '__root__'
+    | '/'
+    | '/achievements'
+    | '/assessments'
+    | '/assistant'
+    | '/dashboard'
+    | '/groups'
+    | '/history'
+    | '/login'
+    | '/patient'
+    | '/profile'
+    | '/progress'
+    | '/reset-password'
+    | '/university'
+    | '/admin/analytics'
+    | '/admin/approvals'
+    | '/admin/audit'
+    | '/admin/doctors'
+    | '/admin/groups'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/universities'
+    | '/auth/callback'
+    | '/cases/$id'
+    | '/doctor/assessments'
+    | '/doctor/assignments'
+    | '/doctor/calendar'
+    | '/doctor/challenges'
+    | '/doctor/groups'
+    | '/doctor/handover'
+    | '/doctor/reviews'
+    | '/encounters/$id'
+    | '/review/$id'
+    | '/admin/'
+    | '/cases/'
+    | '/doctor/'
+    | '/review/'
+    | '/admin/users/$id'
+    | '/api/auth/$'
+    | '/doctor/students/$id'
+    | '/admin/users/'
+    | '/doctor/students/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AchievementsRoute: typeof AchievementsRoute
+  AssessmentsRoute: typeof AssessmentsRoute
+  AssistantRoute: typeof AssistantRoute
+  DashboardRoute: typeof DashboardRoute
+  GroupsRoute: typeof GroupsRoute
+  HistoryRoute: typeof HistoryRoute
+  LoginRoute: typeof LoginRoute
+  PatientRoute: typeof PatientRoute
+  ProfileRoute: typeof ProfileRoute
+  ProgressRoute: typeof ProgressRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  UniversityRoute: typeof UniversityRoute
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminApprovalsRoute: typeof AdminApprovalsRoute
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminDoctorsRoute: typeof AdminDoctorsRoute
+  AdminGroupsRoute: typeof AdminGroupsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStudentsRoute: typeof AdminStudentsRoute
+  AdminUniversitiesRoute: typeof AdminUniversitiesRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  CasesIdRoute: typeof CasesIdRoute
+  DoctorAssessmentsRoute: typeof DoctorAssessmentsRoute
+  DoctorAssignmentsRoute: typeof DoctorAssignmentsRoute
+  DoctorCalendarRoute: typeof DoctorCalendarRoute
+  DoctorChallengesRoute: typeof DoctorChallengesRoute
+  DoctorGroupsRoute: typeof DoctorGroupsRoute
+  DoctorHandoverRoute: typeof DoctorHandoverRoute
+  DoctorReviewsRoute: typeof DoctorReviewsRoute
+  EncountersIdRoute: typeof EncountersIdRoute
+  ReviewIdRoute: typeof ReviewIdRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  CasesIndexRoute: typeof CasesIndexRoute
+  DoctorIndexRoute: typeof DoctorIndexRoute
+  ReviewIndexRoute: typeof ReviewIndexRoute
+  AdminUsersIdRoute: typeof AdminUsersIdRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  DoctorStudentsIdRoute: typeof DoctorStudentsIdRoute
+  AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+  DoctorStudentsIndexRoute: typeof DoctorStudentsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +572,331 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assessments': {
+      id: '/assessments'
+      path: '/assessments'
+      fullPath: '/assessments'
+      preLoaderRoute: typeof AssessmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/groups': {
+      id: '/groups'
+      path: '/groups'
+      fullPath: '/groups'
+      preLoaderRoute: typeof GroupsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient': {
+      id: '/patient'
+      path: '/patient'
+      fullPath: '/patient'
+      preLoaderRoute: typeof PatientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/university': {
+      id: '/university'
+      path: '/university'
+      fullPath: '/university'
+      preLoaderRoute: typeof UniversityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/admin/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/approvals': {
+      id: '/admin/approvals'
+      path: '/admin/approvals'
+      fullPath: '/admin/approvals'
+      preLoaderRoute: typeof AdminApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/audit': {
+      id: '/admin/audit'
+      path: '/admin/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/doctors': {
+      id: '/admin/doctors'
+      path: '/admin/doctors'
+      fullPath: '/admin/doctors'
+      preLoaderRoute: typeof AdminDoctorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/groups': {
+      id: '/admin/groups'
+      path: '/admin/groups'
+      fullPath: '/admin/groups'
+      preLoaderRoute: typeof AdminGroupsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/students': {
+      id: '/admin/students'
+      path: '/admin/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AdminStudentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/universities': {
+      id: '/admin/universities'
+      path: '/admin/universities'
+      fullPath: '/admin/universities'
+      preLoaderRoute: typeof AdminUniversitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cases/': {
+      id: '/cases/'
+      path: '/cases'
+      fullPath: '/cases/'
+      preLoaderRoute: typeof CasesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cases/$id': {
+      id: '/cases/$id'
+      path: '/cases/$id'
+      fullPath: '/cases/$id'
+      preLoaderRoute: typeof CasesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/': {
+      id: '/doctor/'
+      path: '/doctor'
+      fullPath: '/doctor/'
+      preLoaderRoute: typeof DoctorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/assessments': {
+      id: '/doctor/assessments'
+      path: '/doctor/assessments'
+      fullPath: '/doctor/assessments'
+      preLoaderRoute: typeof DoctorAssessmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/assignments': {
+      id: '/doctor/assignments'
+      path: '/doctor/assignments'
+      fullPath: '/doctor/assignments'
+      preLoaderRoute: typeof DoctorAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/calendar': {
+      id: '/doctor/calendar'
+      path: '/doctor/calendar'
+      fullPath: '/doctor/calendar'
+      preLoaderRoute: typeof DoctorCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/challenges': {
+      id: '/doctor/challenges'
+      path: '/doctor/challenges'
+      fullPath: '/doctor/challenges'
+      preLoaderRoute: typeof DoctorChallengesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/groups': {
+      id: '/doctor/groups'
+      path: '/doctor/groups'
+      fullPath: '/doctor/groups'
+      preLoaderRoute: typeof DoctorGroupsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/handover': {
+      id: '/doctor/handover'
+      path: '/doctor/handover'
+      fullPath: '/doctor/handover'
+      preLoaderRoute: typeof DoctorHandoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/reviews': {
+      id: '/doctor/reviews'
+      path: '/doctor/reviews'
+      fullPath: '/doctor/reviews'
+      preLoaderRoute: typeof DoctorReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/encounters/$id': {
+      id: '/encounters/$id'
+      path: '/encounters/$id'
+      fullPath: '/encounters/$id'
+      preLoaderRoute: typeof EncountersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review/': {
+      id: '/review/'
+      path: '/review'
+      fullPath: '/review/'
+      preLoaderRoute: typeof ReviewIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review/$id': {
+      id: '/review/$id'
+      path: '/review/$id'
+      fullPath: '/review/$id'
+      preLoaderRoute: typeof ReviewIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/users/': {
+      id: '/admin/users/'
+      path: '/admin/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AdminUsersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/users/$id': {
+      id: '/admin/users/$id'
+      path: '/admin/users/$id'
+      fullPath: '/admin/users/$id'
+      preLoaderRoute: typeof AdminUsersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/students/': {
+      id: '/doctor/students/'
+      path: '/doctor/students'
+      fullPath: '/doctor/students/'
+      preLoaderRoute: typeof DoctorStudentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor/students/$id': {
+      id: '/doctor/students/$id'
+      path: '/doctor/students/$id'
+      fullPath: '/doctor/students/$id'
+      preLoaderRoute: typeof DoctorStudentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AchievementsRoute: AchievementsRoute,
+  AssessmentsRoute: AssessmentsRoute,
+  AssistantRoute: AssistantRoute,
+  DashboardRoute: DashboardRoute,
+  GroupsRoute: GroupsRoute,
+  HistoryRoute: HistoryRoute,
+  LoginRoute: LoginRoute,
+  PatientRoute: PatientRoute,
+  ProfileRoute: ProfileRoute,
+  ProgressRoute: ProgressRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  UniversityRoute: UniversityRoute,
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminApprovalsRoute: AdminApprovalsRoute,
+  AdminAuditRoute: AdminAuditRoute,
+  AdminDoctorsRoute: AdminDoctorsRoute,
+  AdminGroupsRoute: AdminGroupsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminStudentsRoute: AdminStudentsRoute,
+  AdminUniversitiesRoute: AdminUniversitiesRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
+  CasesIdRoute: CasesIdRoute,
+  DoctorAssessmentsRoute: DoctorAssessmentsRoute,
+  DoctorAssignmentsRoute: DoctorAssignmentsRoute,
+  DoctorCalendarRoute: DoctorCalendarRoute,
+  DoctorChallengesRoute: DoctorChallengesRoute,
+  DoctorGroupsRoute: DoctorGroupsRoute,
+  DoctorHandoverRoute: DoctorHandoverRoute,
+  DoctorReviewsRoute: DoctorReviewsRoute,
+  EncountersIdRoute: EncountersIdRoute,
+  ReviewIdRoute: ReviewIdRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  CasesIndexRoute: CasesIndexRoute,
+  DoctorIndexRoute: DoctorIndexRoute,
+  ReviewIndexRoute: ReviewIndexRoute,
+  AdminUsersIdRoute: AdminUsersIdRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  DoctorStudentsIdRoute: DoctorStudentsIdRoute,
+  AdminUsersIndexRoute: AdminUsersIndexRoute,
+  DoctorStudentsIndexRoute: DoctorStudentsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

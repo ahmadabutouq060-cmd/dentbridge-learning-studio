@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Preserve DENTBRIDGE’s TanStack Start pages and bilingual presentation during migration; keep the scaffold’s pinned TanStack versions to remain compatible with Lovable hosting.
+- Use Lovable Cloud Auth for active account flows and `src/lib/cloud-auth.middleware.ts` for verified bearer authentication; imported hosted-auth modules are legacy source artifacts, not the active account system.
+- Keep original clinical AI models and prompts on the Lovable AI Gateway; regenerate their contracts with the SDK CLI to preserve provider behavior.
+- Keep original clinical tables and university-scoped access controls in Lovable Cloud; migrate legacy ownership through a server-controlled identity mapping after sanitized exports are supplied.

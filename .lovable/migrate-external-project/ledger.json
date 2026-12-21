@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "src; TanStack Start, 44 pages",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Copy inspected source into Lovable scaffold"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle migrations; 26 tables and RLS",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Apply supported Cloud migrations"
+  },
+  {
+    "capability": "records",
+    "source": "No application record export attached; SQL includes fictional seed cases",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request CSV or JSON exports after preview"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Lovable Auth SDK; no users exported",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Provision sign-in and request original user IDs and emails"
+  },
+  {
+    "capability": "authorization",
+    "source": "Protected user_roles and university-scoped RLS",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Apply schema and run access tests"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Source portraits and clinical photos; case-media private bucket",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Upload bundled images; request existing case-media objects"
+  },
+  {
+    "capability": "external providers",
+    "source": "Lovable AI Gateway and Identity invitations",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify service authorization for this project"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "/api/auth/$",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify auth callback"
+  },
+  {
+    "capability": "callbacks",
+    "source": "Lovable hosted auth",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Provision auth for new project"
+  },
+  {
+    "capability": "webhooks",
+    "source": "No application webhook call sites found",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "schedules",
+    "source": "Cron helper only, no callers detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "secrets",
+    "source": "Cloud/auth/AI managed service configuration",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Use project provisioning, no source secrets copied"
+  },
+  {
+    "capability": "cutover",
+    "source": "No production domain supplied",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Publish and update external links when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "Existing clinical, roles, handover, access, routing tests",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Run tests and browser flows"
+  }
+]
