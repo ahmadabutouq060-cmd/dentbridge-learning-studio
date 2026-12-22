@@ -1,7 +1,7 @@
-import { useMutation } from "@tanstack/react-query";
+import { useIsFetching, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Search, Sparkles, X } from "lucide-react";
+import { RefreshCw, Search, Sparkles, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { CaseCard } from "@/components/case-card";
@@ -45,7 +45,9 @@ const STATUSES = ["not_started", "in_progress", "completed", "to_revisit"] as co
 function Library() {
   const { tr } = useI18n();
   const label = useLabel();
-  const data = useDashboard();
+  const data = useDashboard({ live: true });
+  const queryClient = useQueryClient();
+  const refreshing = useIsFetching({ queryKey: ["dashboard"] }) > 0;
   const filters = Route.useSearch();
   const navigate = Route.useNavigate();
   const set = (key: keyof Filters, value: string) =>
@@ -207,6 +209,10 @@ function Library() {
           <span className="muted text-xs" role="status">
             {tr(`${shown.length} of ${data.cases.length} cases`, `${shown.length} من ${data.cases.length} حالة`)}
           </span>
+          <button type="button" className="outlined-button" disabled={refreshing} onClick={() => void queryClient.invalidateQueries({ queryKey: ["dashboard"] })}>
+            <RefreshCw size={15} />
+            {refreshing ? tr("Refreshing…", "جارٍ التحديث…") : tr("Refresh cases", "تحديث الحالات")}
+          </button>
           {active && (
             <button className="text-button" onClick={() => navigate({ to: ".", search: {}, replace: true })}>
               {tr("Clear filters", "مسح عوامل التصفية")}
