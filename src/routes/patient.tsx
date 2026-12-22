@@ -21,7 +21,7 @@ function Page() {
 function Patients() {
   const { tr } = useI18n();
   const label = useLabel();
-  const data = useDashboard();
+  const data = useDashboard({ live: true });
   const active = data.attempts.filter((a) => a.status !== "Completed");
   const next = data.adaptive.recommended.flatMap((r) => data.cases.filter((c) => c.id === r.id)).slice(0, 3);
   return (

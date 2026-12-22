@@ -26,6 +26,7 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
   const qc = useQueryClient();
   const refresh = useCallback(() => qc.invalidateQueries({ queryKey: ["encounter", id] }), [qc, id]);
   const [pane, setPane] = useState<"chat" | "exams" | "notes">("chat");
+  const [mailView, setMailView] = useState(false);
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState("");
   const [aiError, setAiError] = useState("");
@@ -57,7 +58,7 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
     onError: (e, v) => {
       setPending("");
       setQuestion(v.data.question);
-      toast.error(e.message);
+      setAiError(tr("The patient could not answer. Your question is kept; retry when ready.", "تعذّر رد المريض. سؤالك محفوظ؛ حاول مجددًا عندما تكون مستعدًا."));
     },
   });
 
@@ -284,10 +285,14 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
 
       {/* Conversation */}
       <section className={`panel min-w-0 flex-col overflow-hidden lg:flex ${pane === "chat" ? "flex" : "hidden"}`}>
-        <div className="chat-top">
+        <div className="chat-top flex-wrap gap-3">
           <h2 className="font-heading text-base font-semibold">{tr("Patient conversation", "المحادثة مع المريض")}</h2>
-          <span>{tr("Saved to your account", "محفوظة في حسابك")}</span>
+          <div className="segmented-control !mt-0" role="group" aria-label={tr("Conversation view", "طريقة عرض المحادثة")}>
+            <button type="button" aria-pressed={!mailView} className={!mailView ? "selected" : ""} onClick={() => setMailView(false)}>{tr("Chat", "محادثة")}</button>
+            <button type="button" aria-pressed={mailView} className={mailView ? "selected" : ""} onClick={() => setMailView(true)}>{tr("Virtual inbox", "البريد الافتراضي")}</button>
+          </div>
         </div>
+        {mailView && <p className="muted px-4 pt-3 text-xs">{tr("Simulated correspondence only — no email is sent. Chat and inbox share the same saved history and approved case facts.", "مراسلات محاكاة فقط — لا تُرسل رسائل بريد حقيقية. تشترك المحادثة والبريد في السجل المحفوظ نفسه ومعلومات الحالة المعتمدة.")}</p>}
         <div className="messages !max-h-[58vh] flex-1" dir={ar ? "rtl" : "ltr"} aria-live="polite">
           {!view.messages.length && !pending && (
             <div className="muted mx-auto max-w-sm py-10 text-center text-sm">
@@ -295,9 +300,9 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
             </div>
           )}
           {view.messages.map((m) => (
-            <div key={m.id} className={`message ${m.role === "user" ? "user" : ""}`}>
+            <div key={m.id} className={mailView ? "card w-full whitespace-pre-wrap break-words text-sm" : `message break-words ${m.role === "user" ? "user" : ""}`}>
               <div className="message-label flex items-center gap-2">
-                <span>{m.role === "user" ? tr("You", "أنت") : view.patient.name}</span>
+                <span>{mailView ? tr("From: ", "من: ") : ""}{m.role === "user" ? tr("You", "أنت") : (ar && view.patient.name_ar) || view.patient.name}</span>
                 <span>{timeOf(m.created_at, uiLang)}</span>
                 {m.role === "assistant" && (
                   <span className="ms-auto flex gap-1">
@@ -328,6 +333,7 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
         {aiError && (
           <div className="info-banner !m-3 !mb-0" role="alert">
             {aiError}
+            <button type="button" className="outlined-button !mt-2" disabled={!live || busy || !question.trim()} onClick={() => submit()}>{tr("Retry patient reply", "إعادة محاولة رد المريض")}</button>
           </div>
         )}
         {!live && <div className="info-banner !m-3 !mb-0">{tr("This case has changed or is no longer published. Your saved work is kept, but this interview cannot continue.", "تغيّرت هذه الحالة أو لم تعد منشورة. عملك محفوظ، لكن لا يمكن متابعة هذه المقابلة.")}</div>}
@@ -338,7 +344,7 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
           <textarea
             aria-label={tr("Your question to the patient", "سؤالك للمريض")}
             dir={ar ? "rtl" : "ltr"}
-            placeholder={voice === "recording" ? tr("Listening… press stop when you finish.", "أستمع… اضغط إيقاف عند الانتهاء.") : voice === "transcribing" ? tr("Writing down what you said…", "جارٍ كتابة ما قلته…") : tr("Ask the patient a question…", "اسأل المريض…")}
+            placeholder={voice === "recording" ? tr("Listening… press stop when you finish.", "أستمع… اضغط إيقاف عند الانتهاء.") : voice === "transcribing" ? tr("Writing down what you said…", "جارٍ كتابة ما قلته…") : mailView ? tr("Write a message to the patient…", "اكتب رسالة للمريض…") : tr("Ask the patient a question…", "اسأل المريض…")}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             onKeyDown={onKey}
@@ -495,9 +501,9 @@ function GuidePanel({ view, onChange }: { view: EncounterView; onChange: () => P
     <section className="card">
       <h2 className="card-title flex items-center gap-2">
         <Lightbulb size={17} className="text-primary" />
-        {tr("Clinical guide", "المرشد السريري")}
+        {tr("Denti · Teaching guidance", "دينتي · إرشاد تعليمي")}
       </h2>
-      <p className="muted mt-1 text-xs">{tr("Your guide is a tutor, separate from the patient. It never tells you the diagnosis or a result.", "المرشد معلّم منفصل عن المريض، ولا يخبرك بالتشخيص أو بأي نتيجة.")}</p>
+      <p className="muted mt-1 text-xs">{tr("Denti is your tutor, not the patient. Guidance stays outside the patient conversation and simulated inbox; it never gives the hidden diagnosis or results.", "دينتي معلّمك وليس المريض. يبقى الإرشاد خارج محادثة المريض والبريد الافتراضي؛ ولا يكشف التشخيص أو النتائج المخفية.")}</p>
       <h3 className="mt-4 text-[13px] font-semibold">{tr("History explored so far", "ما غطّيته من القصة المرضية")}</h3>
       <ul className="mt-2 grid gap-1.5 text-sm">
         {(view.guide ?? []).map((g) => {

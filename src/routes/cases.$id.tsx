@@ -29,7 +29,7 @@ function Page() {
 function Briefing({ id }: { id: string }) {
   const { tr, lang } = useI18n();
   const label = useLabel();
-  const data = useDashboard();
+  const data = useDashboard({ live: true });
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [language, setLanguage] = useState<Lang>(lang);

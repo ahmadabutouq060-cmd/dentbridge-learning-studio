@@ -31,13 +31,15 @@ function Encounter({ id }: { id: string }) {
   const label = useLabel();
   const { account } = useClinicalAuth();
   const load = useServerFn(getEncounter);
-  const { data: view } = useSuspenseQuery({ queryKey: ["encounter", id], queryFn: () => load({ data: { id } }) });
+  const encounterQuery = useSuspenseQuery({ queryKey: ["encounter", id], queryFn: () => load({ data: { id } }), refetchInterval: 30_000, refetchIntervalInBackground: false, refetchOnWindowFocus: true });
+  const view = encounterQuery.data;
   const owner = view.viewer === "owner";
   const status = view.encounter.status;
   const steps = [tr("Interview and examination", "المقابلة والفحص"), tr("Clinical reasoning", "التفكير السريري"), tr("Assessment report", "تقرير التقييم")];
   const step = status === "Active" ? 0 : status === "Reasoning" ? 1 : 2;
   return (
     <>
+      {encounterQuery.isRefetchError && <div className="info-banner" role="alert">{tr("Could not refresh this attempt. Saved work is still shown.", "تعذّر تحديث المحاولة. لا يزال العمل المحفوظ ظاهرًا.")} <button className="outlined-button !mt-0" disabled={encounterQuery.isFetching} onClick={() => void encounterQuery.refetch()}>{tr("Retry refresh", "إعادة التحديث")}</button></div>}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link to={owner ? (view.encounter.is_preview ? "/review" : "/history") : "/review"} className="text-button">
           <ArrowLeft size={15} className="flip-rtl" />

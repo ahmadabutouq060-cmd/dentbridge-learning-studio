@@ -1,13 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Search, Sparkles, X } from "lucide-react";
+import { RefreshCw, Search, Sparkles, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { CaseCard } from "@/components/case-card";
 import { AccountGate, ClinicalShell, EmptyState, PageHeading } from "@/components/clinical-shell";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useDashboard } from "@/hooks/use-dashboard";
+import { useDashboardQuery } from "@/hooks/use-dashboard";
 import { CASE_TYPES, DIFFICULTIES, PASS_MARK, SYMPTOM_QUERY_MAX, SYMPTOM_QUERY_MIN, meta } from "@/lib/clinical";
 import { findCasesBySymptoms } from "@/lib/dentbridge.functions";
 import { useI18n, useLabel } from "@/lib/i18n";
@@ -45,7 +45,9 @@ const STATUSES = ["not_started", "in_progress", "completed", "to_revisit"] as co
 function Library() {
   const { tr } = useI18n();
   const label = useLabel();
-  const data = useDashboard();
+  const library = useDashboardQuery({ live: true });
+  const data = library.data;
+  const refreshing = library.isFetching;
   const filters = Route.useSearch();
   const navigate = Route.useNavigate();
   const set = (key: keyof Filters, value: string) =>
@@ -132,7 +134,7 @@ function Library() {
     return <CaseCard key={c.id} clinicalCase={c} attempts={scores.length} best={done.length ? Math.max(...done) : null} badge={status === "not_started" ? undefined : statusLabel[status]} />;
   };
   // Cases withdrawn since the library loaded are not in the list and are skipped.
-  const matched = (matches ?? []).flatMap((id) => data.cases.filter((c) => c.id === id));
+  const matched = (matches ?? []).flatMap((id) => shown.filter((c) => c.id === id));
   return (
     <>
       {data.cases.length > 0 && (
@@ -207,12 +209,19 @@ function Library() {
           <span className="muted text-xs" role="status">
             {tr(`${shown.length} of ${data.cases.length} cases`, `${shown.length} من ${data.cases.length} حالة`)}
           </span>
+          <button type="button" className="outlined-button !mt-0" disabled={refreshing} onClick={() => void library.refetch()}>
+            <RefreshCw size={15} />
+            {refreshing ? tr("Refreshing…", "جارٍ التحديث…") : tr("Refresh cases", "تحديث الحالات")}
+          </button>
           {active && (
             <button className="text-button" onClick={() => navigate({ to: ".", search: {}, replace: true })}>
               {tr("Clear filters", "مسح عوامل التصفية")}
             </button>
           )}
         </div>
+        <p className="muted text-xs" role="status">
+          {refreshing ? tr("Checking for published or withdrawn cases…", "جارٍ التحقق من الحالات المنشورة أو المسحوبة…") : library.isRefetchError ? tr("Refresh failed. The cases below may be out of date; your filters are kept. Use Refresh cases to retry.", "تعذّر التحديث. قد تكون الحالات أدناه قديمة؛ عوامل التصفية محفوظة. اضغط تحديث الحالات للمحاولة مجددًا.") : tr("Library checked. Updates every 30 seconds while this tab is visible, or use Refresh cases. Withdrawn cases disappear; saved attempts remain.", "تم التحقق من المكتبة. تتحدث كل ٣٠ ثانية عندما تكون الصفحة ظاهرة، أو اضغط تحديث الحالات. تختفي الحالات المسحوبة وتبقى المحاولات المحفوظة.")}
+        </p>
       </div>
       {shown.length ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">

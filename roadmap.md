@@ -1,16 +1,16 @@
-# Application completion
+# Incremental clinical learning release
 
-Production imports are deferred by the owner. Preserve all existing records and the recovered architecture. Test only with clearly labeled fictional development data.
+Preserve existing records, TanStack Start, bilingual RTL and Lovable integration. Production migration stays deferred. Never publish automatically or claim clinical validation.
 
-## Current work
-- [ ] Redesign shared UI, navigation and key clinical screens using the supplied brand.
-- [ ] Audit and fix current application errors.
-- [ ] Complete and verify authentication, role restrictions and secure doctor onboarding.
-- [ ] Complete and verify clinical case generation and doctor review/approval.
-- [ ] Complete and verify the AI virtual patient.
-- [ ] Add safe file/image attachments to the study assistant.
-- [ ] Run critical workflow, access, mobile and bilingual checks.
+## This release
+- [x] Review GitHub PR #1; reuse its open-library refresh and simulated inbox changes.
+- [ ] Verify fictional doctor approval/publication, already-open student library, filters, withdrawal and retry feedback.
+- [ ] Improve grounded bilingual follow-ups and separate Denti guidance from patient replies.
+- [ ] Improve mobile conversation/forms and loading/error states.
+- [ ] Run functional tests, browser workflows and TypeScript checks.
+- [ ] Propose the phased post-release roadmap.
 
-## Deferred / external checks
-- [ ] Production records, identity mapping and private image imports — deferred until owner approval.
-- [ ] Published-origin email confirmation, recovery and social sign-in — requires publication and recipient verification.
+## Deferred / dependencies
+- Production migration and private clinical-image import — owner approval and sanitized exports.
+- Published-origin email/social sign-in and invitation delivery — publication and recipient verification.
+- Prior broad completion audit (secure doctor onboarding, generator, assistant attachment processing and full voice workflows) — separate follow-up scope; not claimed verified by this release.

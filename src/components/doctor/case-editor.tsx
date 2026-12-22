@@ -71,6 +71,7 @@ export function CaseEditor({ editor, tab: keptTab = null, onTab }: { editor: Edi
   const [media, setMedia] = useState<Record<string, string>>(editor?.media ?? {});
   const [dirty, setDirty] = useState(false);
   const [note, setNote] = useState("");
+  const [decisionError, setDecisionError] = useState("");
   const [uploading, setUploading] = useState("");
   const [ownTab, setOwnTab] = useState(editor && (editor.meta.status === "Under Review" || editor.meta.status === "Approved") ? "review" : "overview");
   const tab = keptTab ?? ownTab;
@@ -102,14 +103,15 @@ export function CaseEditor({ editor, tab: keptTab = null, onTab }: { editor: Edi
   const moveFn = useServerFn(transitionCase);
   const move = useMutation({
     mutationFn: moveFn,
-    onSuccess: async () => {
+    onMutate: () => setDecisionError(""),
+    onSuccess: async (_r, v) => {
       setNote("");
-      toast.success(tr("Decision recorded.", "تم تسجيل القرار."));
+      toast.success(v.data.action === "publish" ? tr("Published. Students can see this case after their library refreshes.", "تم النشر. يرى الطلاب الحالة بعد تحديث مكتبتهم.") : v.data.action === "unpublish" ? tr("Withdrawn. New attempts are blocked; students' saved work is kept.", "تم السحب. تُمنع المحاولات الجديدة ويبقى عمل الطلاب محفوظًا.") : tr("Decision recorded.", "تم تسجيل القرار."));
       await qc.invalidateQueries({ queryKey: ["doctor"] });
       await qc.invalidateQueries({ queryKey: ["case-editor"] });
       await qc.invalidateQueries({ queryKey: ["dashboard"] });
     },
-    onError: (e) => toast.error(e.message),
+    onError: (e) => { setDecisionError(e.message); toast.error(e.message); },
   });
   /** One click for the usual case: records the approval, then the publication, as two separate decisions. */
   const both = useMutation({
@@ -472,11 +474,12 @@ export function CaseEditor({ editor, tab: keptTab = null, onTab }: { editor: Edi
                   </button>
                 )}
                 {caseActions(meta.status).map((a) => (
-                  <button key={a} className={a === "request_revision" || a === "unpublish" || (a === "approve" && meta.status === "Under Review") ? "outlined-button !mt-0" : "primary-button"} disabled={move.isPending || dirty || (a === "request_revision" && note.trim().length < 3)} onClick={() => move.mutate({ data: { id: meta.id, version: meta.version, action: a, note } })}>
-                    {actionLabel[a]}
+                  <button key={a} className={a === "request_revision" || a === "unpublish" || (a === "approve" && meta.status === "Under Review") ? "outlined-button !mt-0" : "primary-button"} disabled={move.isPending || both.isPending || dirty || (a === "request_revision" && note.trim().length < 3)} onClick={() => move.mutate({ data: { id: meta.id, version: meta.version, action: a, note } })}>
+                    {move.isPending && move.variables?.data.action === a ? tr("Recording…", "جارٍ التسجيل…") : actionLabel[a]}
                   </button>
                 ))}
               </div>
+              {decisionError && <div className="info-banner" role="alert">{decisionError}<p>{tr("Your comments are kept. Check the latest status before retrying the decision.", "تعليقاتك محفوظة. تحقق من أحدث حالة قبل إعادة القرار.")}</p><button className="outlined-button !mt-2" onClick={() => void qc.invalidateQueries({ queryKey: ["case-editor"] })}>{tr("Refresh review status", "تحديث حالة المراجعة")}</button></div>}
               {dirty && <p className="muted mt-3 text-xs">{tr("Save your changes before recording a decision.", "احفظ تغييراتك قبل تسجيل القرار.")}</p>}
             </div>
             <div className="card">
