@@ -7,7 +7,10 @@ import { DataTable, RolePage, Section, privateHead, useAct, useDates } from "@/c
 import { listUniversities, saveUniversity } from "@/lib/dentbridge.functions";
 import { useI18n } from "@/lib/i18n";
 
-export const Route = createFileRoute("/admin/universities")({ component: Page, head: privateHead("Universities", "Create and rename the universities that use DENTBRIDGE.") });
+export const Route = createFileRoute("/admin/universities")({
+  component: Page,
+  head: privateHead("Universities", "Create and rename the universities that use DENTBRIDGE."),
+});
 
 function Page() {
   const { tr } = useI18n();
@@ -31,12 +34,39 @@ function Universities() {
   });
   return (
     <>
-      <PageHeading eyebrow={tr("UNIVERSITIES", "الجامعات")} title={tr("Universities", "الجامعات")} description={tr("Cases, attempts and results are kept separate for each university. Students join with the university code.", "الحالات والمحاولات والنتائج محفوظة بشكل منفصل لكل جامعة. ينضم الطلاب برمز الجامعة.")} />
-      <DataTable head={[tr("University", "الجامعة"), tr("Student join code", "رمز انضمام الطلاب"), tr("Members", "الأعضاء"), tr("Cases", "الحالات"), tr("Created", "أُنشئت"), ""]} min={760}>
+      <PageHeading
+        eyebrow={tr("UNIVERSITIES", "الجامعات")}
+        title={tr("Universities", "الجامعات")}
+        description={tr(
+          "Cases, attempts and results are kept separate for each university. Students join with the university code.",
+          "الحالات والمحاولات والنتائج محفوظة بشكل منفصل لكل جامعة. ينضم الطلاب برمز الجامعة.",
+        )}
+      />
+      <DataTable
+        head={[
+          tr("University", "الجامعة"),
+          tr("Student join code", "رمز انضمام الطلاب"),
+          tr("Members", "الأعضاء"),
+          tr("Cases", "الحالات"),
+          tr("Created", "أُنشئت"),
+          "",
+        ]}
+        min={760}
+      >
         {data.map((u) => (
           <tr key={u.id}>
             <td className="font-semibold">
-              {editing?.id === u.id ? <input aria-label={tr("University name", "اسم الجامعة")} className="w-full rounded-md border border-input bg-background px-3 py-2" value={editing.name} onChange={(e) => setEditing({ id: u.id, name: e.target.value })} maxLength={120} /> : u.name}
+              {editing?.id === u.id ? (
+                <input
+                  aria-label={tr("University name", "اسم الجامعة")}
+                  className="w-full rounded-md border border-input bg-background px-3 py-2"
+                  value={editing.name}
+                  onChange={(e) => setEditing({ id: u.id, name: e.target.value })}
+                  maxLength={120}
+                />
+              ) : (
+                u.name
+              )}
             </td>
             <td>
               <code dir="ltr" className="font-bold tracking-widest text-primary">
@@ -48,11 +78,18 @@ function Universities() {
             <td>{date(u.created_at)}</td>
             <td className="text-end">
               {editing?.id === u.id ? (
-                <button className="text-button ms-auto" disabled={save.isPending || editing.name.trim().length < 2} onClick={() => save.mutate({ id: u.id, name: editing.name.trim() })}>
+                <button
+                  className="text-button ms-auto"
+                  disabled={save.isPending || editing.name.trim().length < 2}
+                  onClick={() => save.mutate({ id: u.id, name: editing.name.trim() })}
+                >
                   {tr("Save", "حفظ")}
                 </button>
               ) : (
-                <button className="text-button ms-auto" onClick={() => setEditing({ id: u.id, name: u.name })}>
+                <button
+                  className="text-button ms-auto"
+                  onClick={() => setEditing({ id: u.id, name: u.name })}
+                >
                   {tr("Rename", "إعادة تسمية")}
                 </button>
               )}
@@ -71,7 +108,14 @@ function Universities() {
           >
             <div className="field min-w-0 flex-1">
               <label htmlFor="new-uni">{tr("University name", "اسم الجامعة")}</label>
-              <input id="new-uni" value={name} onChange={(e) => setName(e.target.value)} minLength={2} maxLength={120} required />
+              <input
+                id="new-uni"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                minLength={2}
+                maxLength={120}
+                required
+              />
             </div>
             <button className="primary-button" disabled={save.isPending}>
               {tr("Add", "إضافة")}

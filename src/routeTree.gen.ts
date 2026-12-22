@@ -14,13 +14,17 @@ import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as AssessmentsRouteImport } from './routes/assessments'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as GroupsRouteImport } from './routes/groups'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PatientRouteImport } from './routes/patient'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UniversityRouteImport } from './routes/university'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
@@ -76,6 +80,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GroupsRoute = GroupsRouteImport.update({
   id: '/groups',
   path: '/groups',
@@ -96,6 +105,11 @@ const PatientRoute = PatientRouteImport.update({
   path: '/patient',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -109,6 +123,16 @@ const ProgressRoute = ProgressRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UniversityRoute = UniversityRouteImport.update({
@@ -263,13 +287,17 @@ export interface FileRoutesByFullPath {
   '/assessments': typeof AssessmentsRoute
   '/assistant': typeof AssistantRoute
   '/dashboard': typeof DashboardRoute
+  '/demo': typeof DemoRoute
   '/groups': typeof GroupsRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/patient': typeof PatientRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
   '/university': typeof UniversityRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/approvals': typeof AdminApprovalsRoute
@@ -306,13 +334,17 @@ export interface FileRoutesByTo {
   '/assessments': typeof AssessmentsRoute
   '/assistant': typeof AssistantRoute
   '/dashboard': typeof DashboardRoute
+  '/demo': typeof DemoRoute
   '/groups': typeof GroupsRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/patient': typeof PatientRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
   '/university': typeof UniversityRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/approvals': typeof AdminApprovalsRoute
@@ -350,13 +382,17 @@ export interface FileRoutesById {
   '/assessments': typeof AssessmentsRoute
   '/assistant': typeof AssistantRoute
   '/dashboard': typeof DashboardRoute
+  '/demo': typeof DemoRoute
   '/groups': typeof GroupsRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/patient': typeof PatientRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
   '/university': typeof UniversityRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/approvals': typeof AdminApprovalsRoute
@@ -395,13 +431,17 @@ export interface FileRouteTypes {
     | '/assessments'
     | '/assistant'
     | '/dashboard'
+    | '/demo'
     | '/groups'
     | '/history'
     | '/login'
     | '/patient'
+    | '/privacy'
     | '/profile'
     | '/progress'
     | '/reset-password'
+    | '/support'
+    | '/terms'
     | '/university'
     | '/admin/analytics'
     | '/admin/approvals'
@@ -438,13 +478,17 @@ export interface FileRouteTypes {
     | '/assessments'
     | '/assistant'
     | '/dashboard'
+    | '/demo'
     | '/groups'
     | '/history'
     | '/login'
     | '/patient'
+    | '/privacy'
     | '/profile'
     | '/progress'
     | '/reset-password'
+    | '/support'
+    | '/terms'
     | '/university'
     | '/admin/analytics'
     | '/admin/approvals'
@@ -481,13 +525,17 @@ export interface FileRouteTypes {
     | '/assessments'
     | '/assistant'
     | '/dashboard'
+    | '/demo'
     | '/groups'
     | '/history'
     | '/login'
     | '/patient'
+    | '/privacy'
     | '/profile'
     | '/progress'
     | '/reset-password'
+    | '/support'
+    | '/terms'
     | '/university'
     | '/admin/analytics'
     | '/admin/approvals'
@@ -525,13 +573,17 @@ export interface RootRouteChildren {
   AssessmentsRoute: typeof AssessmentsRoute
   AssistantRoute: typeof AssistantRoute
   DashboardRoute: typeof DashboardRoute
+  DemoRoute: typeof DemoRoute
   GroupsRoute: typeof GroupsRoute
   HistoryRoute: typeof HistoryRoute
   LoginRoute: typeof LoginRoute
   PatientRoute: typeof PatientRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   ProgressRoute: typeof ProgressRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SupportRoute: typeof SupportRoute
+  TermsRoute: typeof TermsRoute
   UniversityRoute: typeof UniversityRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminApprovalsRoute: typeof AdminApprovalsRoute
@@ -600,6 +652,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/groups': {
       id: '/groups'
       path: '/groups'
@@ -628,6 +687,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PatientRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -647,6 +713,20 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/university': {
@@ -861,13 +941,17 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentsRoute: AssessmentsRoute,
   AssistantRoute: AssistantRoute,
   DashboardRoute: DashboardRoute,
+  DemoRoute: DemoRoute,
   GroupsRoute: GroupsRoute,
   HistoryRoute: HistoryRoute,
   LoginRoute: LoginRoute,
   PatientRoute: PatientRoute,
+  PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   ProgressRoute: ProgressRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SupportRoute: SupportRoute,
+  TermsRoute: TermsRoute,
   UniversityRoute: UniversityRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminApprovalsRoute: AdminApprovalsRoute,

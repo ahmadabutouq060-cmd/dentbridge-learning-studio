@@ -18,11 +18,25 @@ export function CaseQueue() {
   const label = useLabel();
   const data = useDoctorWorkspace();
   const waiting = data.cases.filter((c) => c.status === "Under Review" || c.status === "Approved");
-  if (!waiting.length) return <EmptyState title={tr("Nothing is waiting", "لا شيء بالانتظار")} description={tr("Cases submitted for review, and approved cases not yet published, appear here.", "تظهر هنا الحالات المرسلة للمراجعة والحالات المعتمدة غير المنشورة بعد.")} />;
+  if (!waiting.length)
+    return (
+      <EmptyState
+        title={tr("Nothing is waiting", "لا شيء بالانتظار")}
+        description={tr(
+          "Cases submitted for review, and approved cases not yet published, appear here.",
+          "تظهر هنا الحالات المرسلة للمراجعة والحالات المعتمدة غير المنشورة بعد.",
+        )}
+      />
+    );
   return (
     <div className="grid gap-3">
       {waiting.map((c) => (
-        <Link key={c.id} to="/review/$id" params={{ id: c.id }} className="card case-queue-row grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 hover:bg-accent">
+        <Link
+          key={c.id}
+          to="/review/$id"
+          params={{ id: c.id }}
+          className="card case-queue-row grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 hover:bg-accent"
+        >
           <PatientAvatar src={c.portrait} name={c.patientName} size={44} />
           <div className="min-w-0">
             <strong className="block truncate">{(lang === "ar" && c.title_ar) || c.title}</strong>
@@ -32,7 +46,11 @@ export function CaseQueue() {
             </span>
           </div>
           <span className="case-queue-status flex items-center gap-3">
-            <span className={`status-badge ${c.status === "Approved" ? "approved" : "pending"}`}>{c.status === "Approved" ? tr("Approved · not published", "معتمدة · غير منشورة") : label(c.status)}</span>
+            <span className={`status-badge ${c.status === "Approved" ? "approved" : "pending"}`}>
+              {c.status === "Approved"
+                ? tr("Approved · not published", "معتمدة · غير منشورة")
+                : label(c.status)}
+            </span>
             <ArrowRight size={15} className="flip-rtl muted" />
           </span>
         </Link>
@@ -47,22 +65,43 @@ export function AssessmentList({ onlyPending = false }: { onlyPending?: boolean 
   const label = useLabel();
   const data = useDoctorWorkspace();
   const rows = data.assessments.filter((a) => !onlyPending || a.status !== "Doctor Reviewed");
-  if (!rows.length) return <EmptyState title={tr("No assessments here", "لا تقييمات هنا")} description={tr("When your students submit an encounter, it appears here.", "عندما يرسل طلابك مقابلة تظهر هنا.")} />;
+  if (!rows.length)
+    return (
+      <EmptyState
+        title={tr("No assessments here", "لا تقييمات هنا")}
+        description={tr(
+          "When your students submit an encounter, it appears here.",
+          "عندما يرسل طلابك مقابلة تظهر هنا.",
+        )}
+      />
+    );
   return (
     <div className="grid gap-3">
       {rows.map((a) => (
-        <Link key={a.id} to="/encounters/$id" params={{ id: a.encounter_id }} className="card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 hover:bg-accent">
+        <Link
+          key={a.id}
+          to="/encounters/$id"
+          params={{ id: a.encounter_id }}
+          className="card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 hover:bg-accent"
+        >
           <div className="min-w-0">
             <strong className="block truncate">
               {a.student} · {a.title}
             </strong>
             <span className="muted text-xs">
-              {tr(`Attempt ${a.attempt}`, `المحاولة ${a.attempt}`)} · {new Date(a.created_at).toLocaleDateString(lang === "ar" ? "ar" : "en-GB", { dateStyle: "medium" })}
+              {tr(`Attempt ${a.attempt}`, `المحاولة ${a.attempt}`)} ·{" "}
+              {new Date(a.created_at).toLocaleDateString(lang === "ar" ? "ar" : "en-GB", {
+                dateStyle: "medium",
+              })}
               {a.clinical_rating ? ` · ${label(a.clinical_rating)}` : ""}
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className={`status-badge ${a.status === "Doctor Reviewed" ? "approved" : "pending"}`}>{label(a.status)}</span>
+            <span
+              className={`status-badge ${a.status === "Doctor Reviewed" ? "approved" : "pending"}`}
+            >
+              {label(a.status)}
+            </span>
             <strong className="font-heading text-xl text-primary">{a.score}</strong>
           </div>
         </Link>

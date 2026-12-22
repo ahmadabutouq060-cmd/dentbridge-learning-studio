@@ -17,7 +17,11 @@ export function AccountControls() {
 
   return (
     <>
-      <Link to="/profile" aria-label={tr("Manage account", "إدارة الحساب")} title={tr("Manage account", "إدارة الحساب")}>
+      <Link
+        to="/profile"
+        aria-label={tr("Manage account", "إدارة الحساب")}
+        title={tr("Manage account", "إدارة الحساب")}
+      >
         <Settings2 size={17} />
       </Link>
       <button
@@ -30,7 +34,9 @@ export function AccountControls() {
             queryClient.clear();
             const result = await supabase.auth.signOut();
             if (result.error) {
-              toast.error(tr("Could not sign out. Please try again.", "تعذّر تسجيل الخروج. حاول مرة أخرى."));
+              toast.error(
+                tr("Could not sign out. Please try again.", "تعذّر تسجيل الخروج. حاول مرة أخرى."),
+              );
               return;
             }
             await router.invalidate();

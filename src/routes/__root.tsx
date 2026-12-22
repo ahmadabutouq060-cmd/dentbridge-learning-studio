@@ -10,10 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-
-
 import { ClinicalAuthProvider } from "@/hooks/use-clinical-auth";
-
 
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider } from "@/lib/i18n";
@@ -91,10 +88,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "DENTBRIDGE — AI virtual patients for dental education" },
-      { name: "description", content: "Interview AI virtual dental patients, request examinations, diagnose, plan treatment and get rubric-based feedback approved by your doctors." },
+      {
+        name: "description",
+        content:
+          "Interview AI virtual dental patients, request examinations, diagnose, plan treatment and get rubric-based feedback approved by your doctors.",
+      },
       { name: "author", content: "DENTBRIDGE" },
       { property: "og:title", content: "DENTBRIDGE — AI virtual patients for dental education" },
-      { property: "og:description", content: "Interview AI virtual dental patients, request examinations, diagnose, plan treatment and get rubric-based feedback approved by your doctors." },
+      {
+        property: "og:description",
+        content:
+          "Interview AI virtual dental patients, request examinations, diagnose, plan treatment and get rubric-based feedback approved by your doctors.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -104,7 +109,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -133,7 +141,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <I18nProvider><ClinicalAuthProvider><Outlet /><Toaster /></ClinicalAuthProvider></I18nProvider>
+      <I18nProvider>
+        <ClinicalAuthProvider>
+          <Outlet />
+          <Toaster />
+        </ClinicalAuthProvider>
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

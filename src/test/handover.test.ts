@@ -81,6 +81,9 @@ describe("handover clinician review", () => {
 
   it("keeps multi-line editing intact and removes blank lines only on confirmation", () => {
     const edited = { ...draft, outstanding_tasks: ["Review healing", "", "  Confirm analgesia  "] };
-    expect(normalizeHandoverSummary(edited).outstanding_tasks).toEqual(["Review healing", "Confirm analgesia"]);
+    expect(normalizeHandoverSummary(edited).outstanding_tasks).toEqual([
+      "Review healing",
+      "Confirm analgesia",
+    ]);
   });
 });

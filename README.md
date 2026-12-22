@@ -1,6 +1,6 @@
-# Dentbridge Learning Studio
+# DENTBRIDGE — clinical learning studio
 
-/skill:migrate-external-project Source: code archive. Migrate the attached project into Lovable.
+Read **README-AR.md** for implemented changes and setup, **TEAM-TESTING.md** for sharing the app, and **VERIFICATION.md** for validation and remaining checks. Repository changes reach the public app only after the hosting project publishes them.
 
 This project was built with [Lovable](https://lovable.dev).
 

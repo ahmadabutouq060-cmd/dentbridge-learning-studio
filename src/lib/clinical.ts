@@ -41,7 +41,16 @@ export const PERSONALITY_TYPES = [
 ] as const;
 export type PersonalityType = (typeof PERSONALITY_TYPES)[number];
 
-export const VOICES = ["Kore", "Charon", "Puck", "Aoede", "Leda", "Orus", "Gacrux", "Sulafat"] as const;
+export const VOICES = [
+  "Kore",
+  "Charon",
+  "Puck",
+  "Aoede",
+  "Leda",
+  "Orus",
+  "Gacrux",
+  "Sulafat",
+] as const;
 
 export const identitySchema = z.object({
   name: z.string().min(1).max(120),
@@ -84,7 +93,11 @@ export const EXAM_CATALOG = [
 ] as const;
 
 export const examSchema = z.object({
-  id: z.string().min(1).max(40).regex(/^[a-z0-9_-]+$/),
+  id: z
+    .string()
+    .min(1)
+    .max(40)
+    .regex(/^[a-z0-9_-]+$/),
   name: z.string().min(1).max(160),
   name_ar: z.string().max(160).default(""),
   result: z.string().min(1).max(2500),
@@ -112,17 +125,39 @@ export const rubricCategorySchema = z.object({
   category: z.string().min(1).max(80),
   weight: z.number().min(0).max(100),
   criteria: z.string().max(1500).default(""),
-  items: z.array(z.object({ id: z.string().min(1).max(40), text: z.string().min(1).max(400) })).max(12).default([]),
+  items: z
+    .array(z.object({ id: z.string().min(1).max(40), text: z.string().min(1).max(400) }))
+    .max(12)
+    .default([]),
 });
 export type RubricCategory = z.infer<typeof rubricCategorySchema>;
 export const rubricSchema = z.array(rubricCategorySchema).min(1);
 
 export const DEFAULT_RUBRIC: RubricCategory[] = [
-  { key: "history", category: "History Taking", weight: 20, criteria: "Scored from the patient facts the student actually elicited. Critical facts count double.", items: [] },
-  { key: "examination", category: "Examination Selection", weight: 15, criteria: "Scored from the indicated examinations the student requested.", items: [] },
+  {
+    key: "history",
+    category: "History Taking",
+    weight: 20,
+    criteria:
+      "Scored from the patient facts the student actually elicited. Critical facts count double.",
+    items: [],
+  },
+  {
+    key: "examination",
+    category: "Examination Selection",
+    weight: 15,
+    criteria: "Scored from the indicated examinations the student requested.",
+    items: [],
+  },
   { key: "reasoning", category: "Clinical Reasoning", weight: 20, criteria: "", items: [] },
   { key: "diagnosis", category: "Diagnosis", weight: 20, criteria: "", items: [] },
-  { key: "radiograph", category: "Radiographic Interpretation", weight: 10, criteria: "", items: [] },
+  {
+    key: "radiograph",
+    category: "Radiographic Interpretation",
+    weight: 10,
+    criteria: "",
+    items: [],
+  },
   { key: "treatment", category: "Treatment Planning", weight: 10, criteria: "", items: [] },
   { key: "communication", category: "Patient Communication", weight: 5, criteria: "", items: [] },
 ];
@@ -144,7 +179,13 @@ export const SPECIALTIES = [
 ] as const;
 export const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced", "Expert"] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
-export const CASE_TYPES = ["Routine consultation", "Emergency", "Referral", "Review visit", "Simulated / Educational"] as const;
+export const CASE_TYPES = [
+  "Routine consultation",
+  "Emergency",
+  "Referral",
+  "Review visit",
+  "Simulated / Educational",
+] as const;
 export const MODES = ["Guided", "Independent", "Exam"] as const;
 export type Mode = (typeof MODES)[number];
 /** Attempts started before learning modes existed were unassisted. */
@@ -152,8 +193,17 @@ export function asMode(value: string): Mode {
   return MODES.find((m) => m === value) ?? "Independent";
 }
 /** An exam interview ends when its time limit has passed. Other modes are untimed. */
-export function examExpired(mode: string, startedAt: string, limitMinutes: number | null, now = Date.now()) {
-  return mode === "Exam" && limitMinutes != null && now > new Date(startedAt).getTime() + limitMinutes * 60_000;
+export function examExpired(
+  mode: string,
+  startedAt: string,
+  limitMinutes: number | null,
+  now = Date.now(),
+) {
+  return (
+    mode === "Exam" &&
+    limitMinutes != null &&
+    now > new Date(startedAt).getTime() + limitMinutes * 60_000
+  );
 }
 export const MAX_HINTS = 15;
 
@@ -170,8 +220,14 @@ export function verifiedReferences(list: unknown): string[] {
 
 /** What a doctor should look at before approving. Nothing here blocks approval except what validateCasePayload already blocks. */
 export function reviewChecklist(p: {
-  topic: string; objectives: string[]; facts: { critical: boolean; answer_ar: string }[]; examinations: { recommended: boolean }[];
-  negative_findings: string[]; common_mistakes: string[]; references: { verified: boolean }[]; rubric: { weight: number }[];
+  topic: string;
+  objectives: string[];
+  facts: { critical: boolean; answer_ar: string }[];
+  examinations: { recommended: boolean }[];
+  negative_findings: string[];
+  common_mistakes: string[];
+  references: { verified: boolean }[];
+  rubric: { weight: number }[];
 }) {
   const unverified = p.references.filter((r) => !r.verified).length;
   return [
@@ -237,7 +293,10 @@ export function mediaPathAllowed(path: string, universityId: string | null | und
 }
 
 /** Only an address its owner has confirmed may receive invitations or roles. */
-export function verifiedEmail(user: { email?: string | undefined; email_confirmed_at?: string | undefined }): string | null {
+export function verifiedEmail(user: {
+  email?: string | undefined;
+  email_confirmed_at?: string | undefined;
+}): string | null {
   return user.email && user.email_confirmed_at ? user.email.trim().toLowerCase() : null;
 }
 
@@ -259,21 +318,26 @@ export function validateCasePayload(p: CasePayload): string[] {
   } else if (p.diagnosis.trim().length < 3) {
     problems.push("Add the primary diagnosis.");
   }
-  if (rubricTotal(p.rubric) !== 100) problems.push(`Rubric weights must add up to 100 (currently ${rubricTotal(p.rubric)}).`);
+  if (rubricTotal(p.rubric) !== 100)
+    problems.push(`Rubric weights must add up to 100 (currently ${rubricTotal(p.rubric)}).`);
   const factIds = new Set(p.facts.map((f) => f.id));
   if (factIds.size !== p.facts.length) problems.push("Every patient fact needs a unique ID.");
   const examIds = new Set(p.examinations.map((e) => e.id));
   if (examIds.size !== p.examinations.length) problems.push("Every examination needs a unique ID.");
-  if (!p.examinations.some((e) => e.recommended)) problems.push("Mark at least one examination as indicated.");
+  if (!p.examinations.some((e) => e.recommended))
+    problems.push("Mark at least one examination as indicated.");
   for (const r of p.rubric) {
     if (r.key !== "history" && r.key !== "examination" && r.weight > 0 && r.items.length === 0)
       problems.push(`Add at least one checklist item to "${r.category}".`);
   }
-  if (new Set(p.rubric.map((r) => r.key)).size !== p.rubric.length) problems.push("Each rubric category may appear once.");
+  if (new Set(p.rubric.map((r) => r.key)).size !== p.rubric.length)
+    problems.push("Each rubric category may appear once.");
   return problems;
 }
 
-export function publicPatient(p: Pick<CasePayload, "identity" | "personality_type">): PatientPublic {
+export function publicPatient(
+  p: Pick<CasePayload, "identity" | "personality_type">,
+): PatientPublic {
   return {
     name: p.identity.name,
     name_ar: p.identity.name_ar,
@@ -288,7 +352,14 @@ export function publicPatient(p: Pick<CasePayload, "identity" | "personality_typ
 
 /* ---------- Case workflow ---------- */
 
-export const CASE_STATUSES = ["AI Draft", "Draft", "Under Review", "Revision Required", "Approved", "Published"] as const;
+export const CASE_STATUSES = [
+  "AI Draft",
+  "Draft",
+  "Under Review",
+  "Revision Required",
+  "Approved",
+  "Published",
+] as const;
 export type CaseStatus = (typeof CASE_STATUSES)[number];
 export type CaseAction = "submit" | "request_revision" | "approve" | "publish" | "unpublish";
 
@@ -310,7 +381,12 @@ export function caseActions(status: string): CaseAction[] {
 }
 
 /** A student may only practise on the published version they started on. Doctors may test any version of their own cases. */
-export function caseAvailable(status: string, actualVersion: number, encounterVersion: number, preview = false) {
+export function caseAvailable(
+  status: string,
+  actualVersion: number,
+  encounterVersion: number,
+  preview = false,
+) {
   if (actualVersion !== encounterVersion) return false;
   return preview || status === "Published";
 }
@@ -338,9 +414,29 @@ export function groundedAnswer(ids: string[], facts: PatientFact[], lang: Lang =
 }
 
 const DIAGNOSTIC_LEXICON = [
-  "pulpitis", "necrosis", "necrotic", "periodontitis", "abscess", "irreversible", "reversible pulp", "apical",
-  "periapical", "pulpectomy", "pulpotomy", "radiolucen", "differential", "diagnos",
-  "التهاب اللب", "التهاب لب", "تموت اللب", "نخر اللب", "خراج", "ذروي", "حول الذروة", "تشخيص", "دواعم السن",
+  "pulpitis",
+  "necrosis",
+  "necrotic",
+  "periodontitis",
+  "abscess",
+  "irreversible",
+  "reversible pulp",
+  "apical",
+  "periapical",
+  "pulpectomy",
+  "pulpotomy",
+  "radiolucen",
+  "differential",
+  "diagnos",
+  "التهاب اللب",
+  "التهاب لب",
+  "تموت اللب",
+  "نخر اللب",
+  "خراج",
+  "ذروي",
+  "حول الذروة",
+  "تشخيص",
+  "دواعم السن",
 ];
 
 function norm(s: string) {
@@ -351,7 +447,19 @@ function norm(s: string) {
 export function forbiddenTerms(diagnoses: string[]) {
   const words = diagnoses
     .flatMap((d) => norm(d).split(/[^a-z\u0600-\u06FF]+/))
-    .filter((w) => w.length >= 7 && !["symptomatic", "asymptomatic", "tissues", "chronic", "normal", "without", "previously"].includes(w));
+    .filter(
+      (w) =>
+        w.length >= 7 &&
+        ![
+          "symptomatic",
+          "asymptomatic",
+          "tissues",
+          "chronic",
+          "normal",
+          "without",
+          "previously",
+        ].includes(w),
+    );
   return [...new Set([...DIAGNOSTIC_LEXICON, ...words])];
 }
 
@@ -368,7 +476,9 @@ export type Coverage = Record<FactCategory, { covered: number; total: number }>;
 
 export function historyCoverage(facts: PatientFact[], coveredIds: Iterable<string>): Coverage {
   const covered = new Set(coveredIds);
-  const out = Object.fromEntries(FACT_CATEGORIES.map((c) => [c, { covered: 0, total: 0 }])) as Coverage;
+  const out = Object.fromEntries(
+    FACT_CATEGORIES.map((c) => [c, { covered: 0, total: 0 }]),
+  ) as Coverage;
   for (const f of facts) {
     out[f.category].total += 1;
     if (covered.has(f.id)) out[f.category].covered += 1;
@@ -392,7 +502,11 @@ export function coverageScore(facts: PatientFact[], coveredIds: Iterable<string>
 }
 
 /** Examination score: share of the indicated examinations the student requested. */
-export function examScore(exams: { id: string; recommended: boolean }[], requestedIds: Iterable<string>, weight: number) {
+export function examScore(
+  exams: { id: string; recommended: boolean }[],
+  requestedIds: Iterable<string>,
+  weight: number,
+) {
   const requested = new Set(requestedIds);
   const indicated = exams.filter((e) => e.recommended);
   if (indicated.length === 0) return 0;
@@ -403,7 +517,11 @@ export type Verdict = "met" | "partial" | "not_met";
 const VERDICT_VALUE: Record<Verdict, number> = { met: 1, partial: 0.5, not_met: 0 };
 
 /** Checklist score: each doctor-written item is met (1), partly met (0.5) or not met (0). */
-export function checklistScore(itemIds: string[], verdicts: Record<string, Verdict | undefined>, weight: number) {
+export function checklistScore(
+  itemIds: string[],
+  verdicts: Record<string, Verdict | undefined>,
+  weight: number,
+) {
   if (itemIds.length === 0) return 0;
   const sum = itemIds.reduce((t, id) => t + VERDICT_VALUE[verdicts[id] ?? "not_met"], 0);
   return round1((weight * sum) / itemIds.length);
@@ -443,8 +561,22 @@ export const submissionDraftSchema = z.object({
   education: longText,
 });
 export type Submission = z.infer<typeof submissionDraftSchema>;
-export const emptySubmission: Submission = { diagnosis: "", differentials: "", evidence: "", interpretation: "", radiograph: "", treatment: "", follow_up: "", education: "" };
-export const REQUIRED_SUBMISSION: SubmissionField[] = ["diagnosis", "differentials", "evidence", "treatment"];
+export const emptySubmission: Submission = {
+  diagnosis: "",
+  differentials: "",
+  evidence: "",
+  interpretation: "",
+  radiograph: "",
+  treatment: "",
+  follow_up: "",
+  education: "",
+};
+export const REQUIRED_SUBMISSION: SubmissionField[] = [
+  "diagnosis",
+  "differentials",
+  "evidence",
+  "treatment",
+];
 export function missingSubmissionFields(s: Submission) {
   return REQUIRED_SUBMISSION.filter((k) => s[k].trim().length < 3);
 }
@@ -458,7 +590,16 @@ export const reportCategorySchema = z.object({
   evidence: z.array(z.string()).default([]),
   expected: z.string().default(""),
   advice: z.string().default(""),
-  items: z.array(z.object({ id: z.string(), text: z.string(), verdict: z.enum(["met", "partial", "not_met"]), evidence: z.string().default("") })).default([]),
+  items: z
+    .array(
+      z.object({
+        id: z.string(),
+        text: z.string(),
+        verdict: z.enum(["met", "partial", "not_met"]),
+        evidence: z.string().default(""),
+      }),
+    )
+    .default([]),
 });
 export type ReportCategory = z.infer<typeof reportCategorySchema>;
 
@@ -476,7 +617,9 @@ export const teachingSchema = z.object({
   missing_investigations: lines,
   unnecessary_investigations: lines,
   interpretation: z.string().default(""),
-  investigation_notes: z.array(z.object({ name: z.string(), interpretation: z.string() })).default([]),
+  investigation_notes: z
+    .array(z.object({ name: z.string(), interpretation: z.string() }))
+    .default([]),
   radiographic_interpretation: z.string().default(""),
   reasoning: z.string().default(""),
   treatment_plan: z.string().default(""),
@@ -511,13 +654,24 @@ export function reportTotal(categories: { score: number; maximum: number }[]) {
 }
 
 /** Applies a doctor's adjustment to one category and recomputes the total. */
-export function adjustReport(report: AssessmentReport, key: string, newScore: number): AssessmentReport {
-  const categories = report.categories.map((c) => (c.key === key ? { ...c, score: round1(Math.min(c.maximum, Math.max(0, newScore))) } : c));
+export function adjustReport(
+  report: AssessmentReport,
+  key: string,
+  newScore: number,
+): AssessmentReport {
+  const categories = report.categories.map((c) =>
+    c.key === key ? { ...c, score: round1(Math.min(c.maximum, Math.max(0, newScore))) } : c,
+  );
   const total = reportTotal(categories);
   return { ...report, categories, total, level: performanceLevel(total) };
 }
 
-export const CLINICAL_RATINGS = ["Needs supervision", "Developing", "Competent", "Proficient"] as const;
+export const CLINICAL_RATINGS = [
+  "Needs supervision",
+  "Developing",
+  "Competent",
+  "Proficient",
+] as const;
 
 /* ---------- Attempts ---------- */
 
@@ -552,7 +706,10 @@ export function nextDifficulty(results: { difficulty: string; score: number }[])
   return DIFFICULTIES[Math.min(DIFFICULTIES.length - 1, Math.max(0, next))]!;
 }
 
-export type Recommendation = { id: string; reason: "revisit" | "weak_area" | "next_level" | "new" | "practised" };
+export type Recommendation = {
+  id: string;
+  reason: "revisit" | "weak_area" | "next_level" | "new" | "practised";
+};
 
 /** Orders published cases for one student: cases scored below the pass mark, weak specialties and the target level first. */
 export function recommendCases(
@@ -568,8 +725,19 @@ export function recommendCases(
       const revisit = score != null && score < PASS_MARK;
       const weak = weakSpecialties.includes(c.specialty);
       const gap = Math.abs(level(c.difficulty) - level(target));
-      const points = (score == null ? 3 : revisit ? 4 : 0) + (gap === 0 ? 3 : gap === 1 ? 1 : 0) + (weak ? 2 : 0);
-      const reason: Recommendation["reason"] = revisit ? "revisit" : score != null ? "practised" : weak ? "weak_area" : gap === 0 ? "next_level" : "new";
+      const points =
+        (score == null ? 3 : revisit ? 4 : 0) +
+        (gap === 0 ? 3 : gap === 1 ? 1 : 0) +
+        (weak ? 2 : 0);
+      const reason: Recommendation["reason"] = revisit
+        ? "revisit"
+        : score != null
+          ? "practised"
+          : weak
+            ? "weak_area"
+            : gap === 0
+              ? "next_level"
+              : "new";
       return { id: c.id, reason, points, order };
     })
     .sort((a, b) => b.points - a.points || a.order - b.order)
@@ -602,23 +770,39 @@ export const ROLES = ["student", "doctor", "admin", "super_admin"] as const;
 export type AppRole = (typeof ROLES)[number];
 /** The single role a person is shown as: the highest one they hold. */
 export function primaryRole(roles: readonly string[]): AppRole {
-  return roles.includes("super_admin") ? "super_admin" : roles.includes("admin") ? "admin" : roles.includes("doctor") ? "doctor" : "student";
+  return roles.includes("super_admin")
+    ? "super_admin"
+    : roles.includes("admin")
+      ? "admin"
+      : roles.includes("doctor")
+        ? "doctor"
+        : "student";
 }
 /** Where each role lands after signing in. */
 export function homeFor(roles: readonly string[]) {
   const r = primaryRole(roles);
-  return r === "super_admin" ? ("/admin" as const) : r === "student" ? ("/dashboard" as const) : ("/doctor" as const);
+  return r === "super_admin"
+    ? ("/admin" as const)
+    : r === "student"
+      ? ("/dashboard" as const)
+      : ("/doctor" as const);
 }
 export type InviteStatus = "pending" | "accepted" | "revoked" | "expired";
 /** An invitation only counts while it is open and not past its expiry date. */
-export function invitationStatus(i: { accepted_at: string | null; revoked_at: string | null; expires_at: string }, now = Date.now()): InviteStatus {
+export function invitationStatus(
+  i: { accepted_at: string | null; revoked_at: string | null; expires_at: string },
+  now = Date.now(),
+): InviteStatus {
   if (i.accepted_at) return "accepted";
   if (i.revoked_at) return "revoked";
   return new Date(i.expires_at).getTime() <= now ? "expired" : "pending";
 }
 
 /** Achievements come only from the student's own scored attempts (oldest first). */
-export function earnedAchievements(scored: { caseId: string; score: number }[], specialties: number): string[] {
+export function earnedAchievements(
+  scored: { caseId: string; score: number }[],
+  specialties: number,
+): string[] {
   const out: string[] = [];
   if (scored.length >= 1) out.push("first");
   if (scored.some((a) => a.score >= PASS_MARK)) out.push("pass");
@@ -648,14 +832,26 @@ export const SYMPTOM_MATCH_FLOOR = 0.69;
 export const SYMPTOM_MATCH_GAP = 0.06;
 
 /** History that is similar across patients and would blur the match on symptoms. */
-const BACKGROUND_FACTS: readonly string[] = ["medical", "medications", "allergies", "social", "dental"];
+const BACKGROUND_FACTS: readonly string[] = [
+  "medical",
+  "medications",
+  "allergies",
+  "social",
+  "dental",
+];
 
 /**
  * The text a case is matched on: what the library already shows plus what the patient says about
  * the complaint in the interview. Never the diagnosis, answer key, examination results or rubric.
  */
-export function caseSearchText(c: { title: string; specialty: string; topic: string | null; summary: string | null }, chiefComplaint: string, facts: Pick<PatientFact, "id" | "category" | "answer">[]): string {
-  const said = facts.filter((f) => f.id !== "identity" && !BACKGROUND_FACTS.includes(f.category)).map((f) => f.answer);
+export function caseSearchText(
+  c: { title: string; specialty: string; topic: string | null; summary: string | null },
+  chiefComplaint: string,
+  facts: Pick<PatientFact, "id" | "category" | "answer">[],
+): string {
+  const said = facts
+    .filter((f) => f.id !== "identity" && !BACKGROUND_FACTS.includes(f.category))
+    .map((f) => f.answer);
   const text = [c.specialty, c.topic, c.summary, chiefComplaint, ...said]
     .map((t) => (t ?? "").trim())
     .filter(Boolean)
@@ -664,7 +860,8 @@ export function caseSearchText(c: { title: string; specialty: string; topic: str
 }
 
 /** How a student's description is put to the search model. */
-export const symptomQueryText = (description: string) => `task: search result | query: ${description}`;
+export const symptomQueryText = (description: string) =>
+  `task: search result | query: ${description}`;
 
 /** Case ids to show for a symptom description, closest first. */
 export function rankSymptomMatches(scores: { case_id: string; similarity: number }[]): string[] {

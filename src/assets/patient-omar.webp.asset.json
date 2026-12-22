@@ -2,10 +2,11 @@
   "version": 1,
   "asset_id": "e1605201-6da8-4488-95d6-38374f64f8cc",
   "project_id": "096e4d93-8859-45a2-95c4-c84c54a4eb64",
-  "url": "/__l5e/assets-v1/e1605201-6da8-4488-95d6-38374f64f8cc/patient-omar.webp",
+  "url": "/assets/dentbridge/patient-omar.webp",
   "r2_key": "a/v1/096e4d93-8859-45a2-95c4-c84c54a4eb64/e1605201-6da8-4488-95d6-38374f64f8cc/patient-omar.webp",
   "original_filename": "patient-omar.webp",
   "size": 36484,
   "content_type": "image/webp",
-  "created_at": "2026-12-21T14:02:56Z"
+  "created_at": "2026-12-21T14:02:56Z",
+  "source_url": "/__l5e/assets-v1/e1605201-6da8-4488-95d6-38374f64f8cc/patient-omar.webp"
 }

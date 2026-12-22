@@ -43,7 +43,11 @@ export function emptyHandoverSummary(): HandoverSummary {
 }
 
 export function normalizeHandoverSummary(summary: HandoverSummary): HandoverSummary {
-  const clean = (items: string[]) => items.map((item) => item.trim()).filter(Boolean).slice(0, 12);
+  const clean = (items: string[]) =>
+    items
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .slice(0, 12);
   return {
     situation: summary.situation.trim(),
     background: summary.background.trim(),
