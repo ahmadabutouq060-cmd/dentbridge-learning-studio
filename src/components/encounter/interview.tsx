@@ -26,6 +26,7 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
   const qc = useQueryClient();
   const refresh = useCallback(() => qc.invalidateQueries({ queryKey: ["encounter", id] }), [qc, id]);
   const [pane, setPane] = useState<"chat" | "exams" | "notes">("chat");
+  const [mailView, setMailView] = useState(false);
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState("");
   const [aiError, setAiError] = useState("");
@@ -286,8 +287,12 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
       <section className={`panel min-w-0 flex-col overflow-hidden lg:flex ${pane === "chat" ? "flex" : "hidden"}`}>
         <div className="chat-top">
           <h2 className="font-heading text-base font-semibold">{tr("Patient conversation", "المحادثة مع المريض")}</h2>
-          <span>{tr("Saved to your account", "محفوظة في حسابك")}</span>
+          <div className="segmented-control !mt-0" role="group" aria-label={tr("Conversation view", "طريقة عرض المحادثة")}>
+            <button type="button" aria-pressed={!mailView} className={!mailView ? "selected" : ""} onClick={() => setMailView(false)}>{tr("Chat", "محادثة")}</button>
+            <button type="button" aria-pressed={mailView} className={mailView ? "selected" : ""} onClick={() => setMailView(true)}>{tr("Virtual inbox", "البريد الافتراضي")}</button>
+          </div>
         </div>
+        {mailView && <p className="muted px-4 pt-3 text-xs">{tr("Simulated correspondence with the patient. Replies use the same case and conversation history.", "مراسلات تعليمية مع المريض. تستخدم الردود الحالة نفسها وسجل المحادثة.")}</p>}
         <div className="messages !max-h-[58vh] flex-1" dir={ar ? "rtl" : "ltr"} aria-live="polite">
           {!view.messages.length && !pending && (
             <div className="muted mx-auto max-w-sm py-10 text-center text-sm">
@@ -295,9 +300,9 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
             </div>
           )}
           {view.messages.map((m) => (
-            <div key={m.id} className={`message ${m.role === "user" ? "user" : ""}`}>
+            <div key={m.id} className={mailView ? "card mb-3 w-full" : `message ${m.role === "user" ? "user" : ""}`}>
               <div className="message-label flex items-center gap-2">
-                <span>{m.role === "user" ? tr("You", "أنت") : view.patient.name}</span>
+                <span>{mailView ? tr("From: ", "من: ") : ""}{m.role === "user" ? tr("You", "أنت") : (ar && view.patient.name_ar) || view.patient.name}</span>
                 <span>{timeOf(m.created_at, uiLang)}</span>
                 {m.role === "assistant" && (
                   <span className="ms-auto flex gap-1">
@@ -338,7 +343,7 @@ export function InterviewRoom({ view }: { view: EncounterView }) {
           <textarea
             aria-label={tr("Your question to the patient", "سؤالك للمريض")}
             dir={ar ? "rtl" : "ltr"}
-            placeholder={voice === "recording" ? tr("Listening… press stop when you finish.", "أستمع… اضغط إيقاف عند الانتهاء.") : voice === "transcribing" ? tr("Writing down what you said…", "جارٍ كتابة ما قلته…") : tr("Ask the patient a question…", "اسأل المريض…")}
+            placeholder={voice === "recording" ? tr("Listening… press stop when you finish.", "أستمع… اضغط إيقاف عند الانتهاء.") : voice === "transcribing" ? tr("Writing down what you said…", "جارٍ كتابة ما قلته…") : mailView ? tr("Write a message to the patient…", "اكتب رسالة للمريض…") : tr("Ask the patient a question…", "اسأل المريض…")}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             onKeyDown={onKey}
