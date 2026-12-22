@@ -25,7 +25,9 @@ describe("private clinical images", () => {
 
 describe("invitations and roles need a confirmed email", () => {
   it("uses the address only once its owner has confirmed it", () => {
-    expect(verifiedEmail({ email: "Doctor@Example.com", email_confirmed_at: "2026-12-19T10:00:00Z" })).toBe("doctor@example.com");
+    expect(
+      verifiedEmail({ email: "Doctor@Example.com", email_confirmed_at: "2026-12-19T10:00:00Z" }),
+    ).toBe("doctor@example.com");
     expect(verifiedEmail({ email: "doctor@example.com" })).toBeNull();
     expect(verifiedEmail({})).toBeNull();
   });
@@ -34,7 +36,9 @@ describe("invitations and roles need a confirmed email", () => {
 describe("study assistant conversation", () => {
   it("must end with the student's own question", () => {
     expect(validAssistantThread([{ role: "user" }])).toBe(true);
-    expect(validAssistantThread([{ role: "user" }, { role: "assistant" }, { role: "user" }])).toBe(true);
+    expect(validAssistantThread([{ role: "user" }, { role: "assistant" }, { role: "user" }])).toBe(
+      true,
+    );
     expect(validAssistantThread([{ role: "user" }, { role: "assistant" }])).toBe(false);
     expect(validAssistantThread([])).toBe(false);
   });

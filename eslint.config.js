@@ -6,7 +6,36 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi", ".oj-cache"] },
+  {
+    ignores: [
+      "dist",
+      ".output",
+      ".vinxi",
+      ".oj-cache",
+      ".tanstack/**",
+      ".wrangler/**",
+      ".nitro/**",
+      "drizzle/**",
+      ".lovable/**",
+      "src/generated/**",
+      "supabase/functions/_shared/cron-auth.ts",
+      "src/routeTree.gen.ts",
+      "src/integrations/lovable-client.ts",
+      "src/integrations/lovable.server.ts",
+      "src/integrations/auth/setup.ts",
+      "src/integrations/lovable/index.ts",
+      "src/integrations/supabase/auth-attacher.ts",
+      "src/integrations/supabase/auth-factory.server.ts",
+      "src/integrations/supabase/auth-factory.ts",
+      "src/integrations/supabase/auth-middleware.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/integrations/supabase/client.ts",
+      "src/integrations/supabase/cloud-audience.ts",
+      "src/integrations/supabase/cron-auth.ts",
+      "src/integrations/supabase/previewAuthStorage.ts",
+      "src/integrations/supabase/realtime-auth.ts",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

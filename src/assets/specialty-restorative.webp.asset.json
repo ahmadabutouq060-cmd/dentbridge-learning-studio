@@ -2,10 +2,11 @@
   "version": 1,
   "asset_id": "6c6ddc18-f421-43a1-b4e2-d36a2b5c418f",
   "project_id": "096e4d93-8859-45a2-95c4-c84c54a4eb64",
-  "url": "/__l5e/assets-v1/6c6ddc18-f421-43a1-b4e2-d36a2b5c418f/specialty-restorative.webp",
+  "url": "/assets/dentbridge/specialty-restorative.webp",
   "r2_key": "a/v1/096e4d93-8859-45a2-95c4-c84c54a4eb64/6c6ddc18-f421-43a1-b4e2-d36a2b5c418f/specialty-restorative.webp",
   "original_filename": "specialty-restorative.webp",
   "size": 62454,
   "content_type": "image/webp",
-  "created_at": "2026-12-21T14:03:05Z"
+  "created_at": "2026-12-21T14:03:05Z",
+  "source_url": "/__l5e/assets-v1/6c6ddc18-f421-43a1-b4e2-d36a2b5c418f/specialty-restorative.webp"
 }

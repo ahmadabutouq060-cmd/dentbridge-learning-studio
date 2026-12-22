@@ -1,6 +1,9 @@
 import { supabaseAdmin as admin } from "@/integrations/supabase/client.server";
 
-export type InvitationEmailResult = { sent: boolean; reason: "" | "not_published" | "has_account" | "unavailable" };
+export type InvitationEmailResult = {
+  sent: boolean;
+  reason: "" | "not_published" | "has_account" | "unavailable";
+};
 
 /**
  * Emails the invited person a link to create their account. The role itself is never in the
@@ -10,9 +13,12 @@ export async function sendInvitationEmail(email: string): Promise<InvitationEmai
   try {
     const { getRequest } = await import("@tanstack/react-start/server");
     const origin = new URL(getRequest().url).origin;
-    const result = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: `${origin}/reset-password` });
+    const result = await admin.auth.admin.inviteUserByEmail(email, {
+      redirectTo: `${origin}/reset-password`,
+    });
     if (result.error) {
-      if (result.error.code === "email_exists" || result.error.code === "user_already_exists") return { sent: false, reason: "has_account" };
+      if (result.error.code === "email_exists" || result.error.code === "user_already_exists")
+        return { sent: false, reason: "has_account" };
       throw result.error;
     }
     return { sent: true, reason: "" };
